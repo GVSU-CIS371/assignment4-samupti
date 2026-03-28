@@ -74,5 +74,4 @@ export const useBeverageStore = defineStore("BeverageStore", {
   },
  },
 
- persist: true,
 });
