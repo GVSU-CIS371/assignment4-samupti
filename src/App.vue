@@ -1,32 +1,84 @@
 <template>
   <div>
-    <Beverage :isIced="beverageStore.currentTemp === 'Cold'" />
+    <Beverage 
+      :isIced="currentTemp === 'Cold'" 
+      :base = "base"
+      :creamer = "creamer"
+      :syrup = "syrup"
+      
+      
+    />
     <ul>
       <li>
-        <template v-for="temp in beverageStore.temps" :key="temp">
+        <template v-for="temp in temps" :key="temp">
           <label>
             <input
               type="radio"
               name="temperature"
               :id="`r${temp}`"
               :value="temp"
-              v-model="beverageStore.currentTemp"
+              v-model="currentTemp"
             />
             {{ temp }}
           </label>
         </template>
       </li>
+
+      <li>
+        <template v-for="drink in bases" :key="drink">
+          <label>
+            <input
+              type="radio"
+              name="base"
+              :value="drink"
+              v-model="base"
+            />
+            {{ drink.name }}
+          </label>
+        </template>
+      </li>
+
+      <li>
+        <template v-for="item in syrups" :key="item">
+          <label>
+            <input
+              type="radio"
+              name="syrup"
+              :value="item"
+              v-model="syrup"
+            />
+            {{ item.name }}
+          </label>
+        </template>
+      </li>
+
+      <li>
+        <template v-for="item in creamers" :key="item">
+          <label>
+            <input
+              type="radio"
+              name="creamer"
+              :value="item"
+              v-model="creamer"
+            />
+            {{ item.name }}
+          </label>
+        </template>
+      </li>
+
     </ul>
-    <input type="text" placeholder="Beverage Name" />
-    <button>🍺 Make Beverage</button>
   </div>
-  <div id="beverage-container" style="margin-top: 20px"></div>
 </template>
 
 <script setup lang="ts">
 import Beverage from "./components/Beverage.vue";
-import { useBeverageStore } from "./stores/beverageStore";
-const beverageStore = useBeverageStore();
+import { temps, currentTemp } from "./stores/beverage";
+import { ref } from "vue";
+import {bases, creamers, syrups, type BaseBeverageType, type CreamerType, type SyrupType} from "./stores/beverage";
+
+const base = ref<BaseBeverageType>(bases.value[0]);
+const creamer = ref<CreamerType>(creamers.value[0]);
+const syrup = ref<SyrupType>(syrups.value[0]);
 </script>
 
 <style lang="scss">

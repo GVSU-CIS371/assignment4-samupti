@@ -1,10 +1,13 @@
 <template>
   <div class="froth">
-    <div v-for=" in 5" class="foam"></div>
+    <div v-for="n in 5" :key = "n"class="foam" :style = "{backgroundColor: creamer.color}"></div>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts"> 
+  defineProps<{ creamer: CreamerType }>(); 
+  import type {CreamerType} from "../stores/beverage";
+</script>
 <style lang="scss" scoped>
 .froth {
   overflow: visible;
