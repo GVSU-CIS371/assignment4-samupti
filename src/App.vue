@@ -86,6 +86,7 @@
               name="saved-beverage"
               @change="beverageStore.showBeverage(beverage)"
             />
+            {{ beverage.name }}
           </label>
         </template>
       </div>
