@@ -1,84 +1,103 @@
 <template>
   <div>
-    <Beverage 
-      :isIced="currentTemp === 'Cold'" 
-      :base = "base"
-      :creamer = "creamer"
-      :syrup = "syrup"
-      
-      
-    />
-    <ul>
-      <li>
-        <template v-for="temp in temps" :key="temp">
+    <div id="beverage-container">
+      <Beverage
+        :isIced="beverageStore.currentTemp === 'Cold'"
+        :base="beverageStore.currBase"
+        :creamer="beverageStore.currCreamer"
+        :syrup="beverageStore.currSyrup"
+      />
+
+      <ul>
+        <li>
+          <template v-for="temp in beverageStore.temps" :key="temp">
+            <label>
+              <input
+                type="radio"
+                name="temperature"
+                :id="`r${temp}`"
+                :value="temp"
+                v-model="beverageStore.currentTemp"
+              />
+              {{ temp }}
+            </label>
+          </template>
+        </li>
+
+        <li>
+          <template v-for="drink in beverageStore.bases" :key="drink.name">
+            <label>
+              <input
+                type="radio"
+                name="base"
+                :value="drink"
+                v-model="beverageStore.currBase"
+              />
+              {{ drink.name }}
+            </label>
+          </template>
+        </li>
+
+        <li>
+          <template v-for="item in beverageStore.syrups" :key="item.name">
+            <label>
+              <input
+                type="radio"
+                name="syrup"
+                :value="item"
+                v-model="beverageStore.currSyrup"
+              />
+              {{ item.name }}
+            </label>
+          </template>
+        </li>
+
+        <li>
+          <template v-for="item in beverageStore.creamers" :key="item.name">
+            <label>
+              <input
+                type="radio"
+                name="creamer"
+                :value="item"
+                v-model="beverageStore.currCreamer"
+              />
+              {{ item.name }}
+            </label>
+          </template>
+        </li>
+      </ul>
+
+      <div class="make-beverage">
+        <input
+          type="text"
+          placeholder="Beverage Name"
+          v-model="beverageStore.bevName"
+        />
+        <button type="button" @click="beverageStore.makeBeverage()">
+          🍺 Make Beverage
+        </button>
+      </div>
+
+      <div class="saved-beverages" v-if="beverageStore.beverages.length">
+        <template v-for="beverage in beverageStore.beverages" :key="beverage.name">
           <label>
             <input
               type="radio"
-              name="temperature"
-              :id="`r${temp}`"
-              :value="temp"
-              v-model="currentTemp"
+              name="saved-beverage"
+              @change="beverageStore.showBeverage(beverage)"
             />
-            {{ temp }}
           </label>
         </template>
-      </li>
-
-      <li>
-        <template v-for="drink in bases" :key="drink">
-          <label>
-            <input
-              type="radio"
-              name="base"
-              :value="drink"
-              v-model="base"
-            />
-            {{ drink.name }}
-          </label>
-        </template>
-      </li>
-
-      <li>
-        <template v-for="item in syrups" :key="item">
-          <label>
-            <input
-              type="radio"
-              name="syrup"
-              :value="item"
-              v-model="syrup"
-            />
-            {{ item.name }}
-          </label>
-        </template>
-      </li>
-
-      <li>
-        <template v-for="item in creamers" :key="item">
-          <label>
-            <input
-              type="radio"
-              name="creamer"
-              :value="item"
-              v-model="creamer"
-            />
-            {{ item.name }}
-          </label>
-        </template>
-      </li>
-
-    </ul>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import Beverage from "./components/Beverage.vue";
-import { temps, currentTemp } from "./stores/beverage";
-import { ref } from "vue";
-import {bases, creamers, syrups, type BaseBeverageType, type CreamerType, type SyrupType} from "./stores/beverage";
+import { useBeverageStore } from "./stores/beverageStore";
 
-const base = ref<BaseBeverageType>(bases.value[0]);
-const creamer = ref<CreamerType>(creamers.value[0]);
-const syrup = ref<SyrupType>(syrups.value[0]);
+const beverageStore = useBeverageStore();
 </script>
 
 <style lang="scss">
@@ -92,7 +111,16 @@ html {
   background-color: #6e4228;
   background: linear-gradient(to bottom, #6e4228 0%, #956f5a 100%);
 }
+
 ul {
   list-style: none;
+}
+
+.make-beverage {
+  margin-top: 20px;
+}
+
+.saved-beverages {
+  margin-top: 20px;
 }
 </style>

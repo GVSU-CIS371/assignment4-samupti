@@ -1,9 +1,10 @@
 <template>
-  <div class="baseBeverage" :style = "{backgroundColor: base.color}"></div>
+  <div class="baseBeverage" :style="{ backgroundColor: base.color }"></div>
 </template>
-<script setup lang="ts"> 
-  defineProps<{ base: BaseBeverageType }>(); 
-  import type {BaseBeverageType} from "../stores/beverage";
+
+<script setup lang="ts">
+defineProps<{ base: BaseBeverageType }>();
+import type {BaseBeverageType} from "../stores/beverageStore";
 </script>
 <style scoped>
 .baseBeverage {

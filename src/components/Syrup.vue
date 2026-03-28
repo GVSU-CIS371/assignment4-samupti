@@ -1,10 +1,10 @@
 <template>
-  <div class="syrup" :style = "{backgroundColor: syrup.color}"></div>
+  <div class="syrup" :style="{ backgroundColor: syrup.color }"></div>
 </template>
 
 <script setup lang="ts">
-  defineProps<{ syrup: SyrupType }>();
-  import type {SyrupType} from "../stores/beverage";
+defineProps<{ syrup: SyrupType }>();
+import type {SyrupType} from "../stores/beverageStore";
 </script>
 <style lang="scss" scoped>
 .syrup {
